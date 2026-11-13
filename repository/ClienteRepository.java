@@ -61,7 +61,7 @@ public class ClienteRepository
                 adicionar(cliente);
             }
 
-            System.out.println("Dados carregados com sucesso!");
+            System.out.println("Dados de clientes carregados com sucesso!");
 
         } catch (FileNotFoundException e) {
             System.out.println("Arquivo não encontrado: " + e.getMessage());

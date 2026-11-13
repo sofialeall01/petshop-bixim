@@ -13,10 +13,6 @@ public class ServicoPrestado {
 	public ServicoPrestado() {
 	}
 
-
-	
-
-
 	public ServicoPrestado(int id, LocalDate data, double valorCobrado, Pet pet, Servico servico) {
         this.id = id;
         this.data = data;
@@ -24,10 +20,6 @@ public class ServicoPrestado {
         this.pet = pet;
         this.servico = servico;
     }
-
-
-
-
 
     public int getId() {
 		return id;
@@ -81,6 +73,18 @@ public class ServicoPrestado {
 	public String getNomeDonoPet(){
 		return getPet().getNomeDono();
 	}
+
+	public int getDiasDaExecucaoDoServico() {
+    if (this.data == null) {
+        return 0;
+    }
+    
+    // Converte e subtrai os dias, forçando o retorno para int
+    long dias = LocalDate.now().toEpochDay() - this.data.toEpochDay();
+    return (int) dias;
+	//O método toEpochDay() da classe LocalDate do Java serve para converter uma data em um número inteiro (long) 
+	//que representa a quantidade exata de dias que se passaram desde o "Epoch" (ponto de origem do tempo no Java).
+}
 
 	@Override
 	public int hashCode() {

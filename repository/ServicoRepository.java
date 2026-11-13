@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 import model.Servico;
+import model.ServicoExterno;
+import model.ServicoInterno;
 
 public class ServicoRepository {
     private ArrayList<Servico> servicos;
@@ -48,37 +50,41 @@ public class ServicoRepository {
 }
 
    public void carregarDados(String caminhoArquivo) {
-    // Criamos um objeto File com o caminho recebido
     File arquivo = new File(caminhoArquivo);
     
-    //uso o 'try' por segurança,o scanner sera fechado logo apos o final da leitura
     try (Scanner scanner = new Scanner(arquivo, "UTF-8")) {
-        //formato "UTF-8" para que acentos e caracteres especiais sejam lidos corretamente
-        
-        // enquanto houver uma proxima linha no arquivo...
         while (scanner.hasNextLine()) {
-            //pega o conteudo da linha atual, guarda na variavel e vai para proxima linha
             String linha = scanner.nextLine();
             
-            // divide a linha usando a virgula como separador 
+            if (linha.trim().isEmpty()) {
+                continue;
+            }
+            
             String[] dados = linha.split(",");
             
-            //uso trim() para remover espaços em branco no inicio ou fim do texto
-            int id = Integer.parseInt(dados[0].trim()); //converte a string em int
+            int id = Integer.parseInt(dados[0].trim());
             String descricao = dados[1].trim();
-            double valor = Double.parseDouble(dados[2].trim()); // converte a string em double
+            double valor = Double.parseDouble(dados[2].trim());
+            String dadoExtra = dados[3].trim();
             
-            // Cria o objeto novo com os dados coletados
-            Servico servico = new Servico(descricao, id, valor);
-            adicionar(servico);
+            Servico servico;
+            
+            
+            if (dadoExtra.matches(".*[A-Za-z].*")) {
+                servico = new ServicoInterno(id, descricao, valor, dadoExtra);
+            } else {
+                double valorTerceirizado = Double.parseDouble(dadoExtra);
+                servico = new ServicoExterno(id, descricao, valor, valorTerceirizado);
+            }
+            
+            // Chama o método adicionar da própria classe ServicoRepository
+            this.adicionar(servico);
         }
         
-        System.out.println("Dados carregados com sucesso!"); // (ou System.out.println)
+        System.out.println("Dados de servicos carregados com sucesso!");
         
     } catch (FileNotFoundException e) {
-        //captura o erro e exibe uma mensagem para o usuario
         System.out.println("Arquivo não encontrado: " + e.getMessage());
     }
 }
-
 }

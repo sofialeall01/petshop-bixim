@@ -22,10 +22,10 @@ public class UiCmdServicoPrestado {
         this.teclado = new Scanner(System.in);
     }
 
-    public void iniciar(){
+    public void iniciar() {
         int opcao = 0;
 
-        do{
+        do {
             System.out.println("\n╔════════════════════════════════════════════╗");
             System.out.println("║       GERENCIAR SERVICOS PRESTADOS         ║");
             System.out.println("╠════════════════════════════════════════════╣");
@@ -41,45 +41,59 @@ public class UiCmdServicoPrestado {
             System.out.println("╚════════════════════════════════════════════╝");
             System.out.print("Escolha uma opção: ");
             opcao = teclado.nextInt();
-            teclado.nextLine(); //limpar o buffer
-            
+            teclado.nextLine(); // limpar o buffer
 
             switch (opcao) {
-                case 1: adicionar(); break;
-                
-                case 2: apagar(); break;
+                case 1:
+                    adicionar();
+                    break;
 
-                case 3: listar(); break;
+                case 2:
+                    apagar();
+                    break;
 
-                case 4: buscar(); break;
+                case 3:
+                    listar();
+                    break;
 
-                case 5: servicosPorPeriodo(); break;
+                case 4:
+                    buscar();
+                    break;
 
-                case 6: animaisDoDono(); break;
+                case 5:
+                    servicosPorPeriodo();
+                    break;
 
-                case 7: servicosDoCliente(); break;
+                case 6:
+                    animaisDoDono();
+                    break;
 
-                case 8: maiorValor(); break;
-            
+                case 7:
+                    servicosDoCliente();
+                    break;
+
+                case 8:
+                    maiorValor();
+                    break;
+
                 default:
                     System.out.println("Opcao invalida");
                     break;
             }
-        }while(opcao !=0);
+        } while (opcao != 0);
     }
 
-    private void adicionar(){
-       System.out.println("Informe o ID do servico prestado: \n");
-       int id = teclado.nextInt();
-       teclado.nextLine(); // Limpa o buffer
-       System.out.println("Informe o valor: ");
-       double valor = teclado.nextDouble();
-       teclado.nextLine(); // Limpa o buffer
-       System.out.println("Informe a data de realizacao: ");
-       String data = teclado.next();
-       
+    private void adicionar() {
+        System.out.println("Informe o ID do servico prestado: \n");
+        int id = teclado.nextInt();
+        teclado.nextLine(); // Limpa o buffer
+        System.out.println("Informe o valor: ");
+        double valor = teclado.nextDouble();
+        teclado.nextLine(); // Limpa o buffer
+        System.out.println("Informe a data de realizacao: ");
+        String data = teclado.next();
 
-        //formatando a data
+        // formatando a data
         DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate dataFormatada = LocalDate.parse(data, formatador);
 
@@ -90,13 +104,24 @@ public class UiCmdServicoPrestado {
         int idServico = teclado.nextInt();
         teclado.nextLine(); // Limpa o buffer
 
-        // como o no ServicoPrestadoConttroller o metodo adcionar espera somente o id do pet e o id do servico,
-        // dentro do metodo adcionar no ServicoPrestadoConttroller ele buscar esse pet e o servico
-        //pelo id e depois relaciona ele ao servico prestado
-        controller.adicionar(id, valor, dataFormatada, idServico, idPet);
+        // como o no ServicoPrestadoConttroller o metodo adcionar espera somente o id do
+        // pet e o id do servico,
+        // dentro do metodo adcionar no ServicoPrestadoConttroller ele buscar esse pet e
+        // o servico
+        // pelo id e depois relaciona ele ao servico prestado
+
+        // Bloco try-catch para interceptar a regra de negócio sem fechar o programa
+        try {
+            controller.adicionar(id, valor, dataFormatada, idServico, idPet);
+            System.out.println("Serviço prestado cadastrado com sucesso!");
+        } catch (IllegalArgumentException e) {
+            // Exibe a mensagem amigável que veio do Service e retorna ao menu sem quebrar o
+            // sistema
+            System.out.println("Erro ao cadastrar: " + e.getMessage());
+        }
     }
 
-    private void apagar(){
+    private void apagar() {
         System.out.println("Informe o ID do servico prestado que sera apagado: \n");
         int id = teclado.nextInt();
         teclado.nextLine(); // Limpa o buffer
@@ -107,20 +132,20 @@ public class UiCmdServicoPrestado {
         boolean resultado = controller.removerServicoPrestado(id);
         if (resultado == true) {
             System.out.println("Servico prestado apagado com sucesso!");
-        }else{
+        } else {
             System.out.println("Erro ao apagar o servico prestado");
         }
 
     }
 
-    private void listar(){
+    private void listar() {
         ArrayList<ServicoPrestado> servicos = controller.listar();
         for (int index = 0; index < servicos.size(); index++) {
             System.out.println(servicos.get(index).toString());
         }
     }
 
-    private void buscar(){
+    private void buscar() {
         System.out.println("Informe o ID do servico prestado: ");
         int id = teclado.nextInt();
         teclado.nextLine(); // Limpa o buffer
@@ -129,26 +154,26 @@ public class UiCmdServicoPrestado {
             return;
         }
         ServicoPrestado encontrado = controller.buscar(id);
-        if(encontrado != null){
+        if (encontrado != null) {
             System.out.println(encontrado.toString());
-        }else{
+        } else {
             System.out.println("Pet nao encontrado");
         }
     }
 
-    private void servicosPorPeriodo(){
+    private void servicosPorPeriodo() {
         System.out.println("Informe a data para o intervalo inicial (DD/MM/AAAA): ");
-        String dataInicial = teclado.nextLine(); 
+        String dataInicial = teclado.nextLine();
 
         System.out.println("Informe a data para o intervalo final (DD/MM/AAAA): ");
-        String dataFinal = teclado.nextLine(); 
+        String dataFinal = teclado.nextLine();
 
         DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate dataInicialFormatada = LocalDate.parse(dataInicial, formatador);
         LocalDate dataFinalFormatada = LocalDate.parse(dataFinal, formatador);
 
         ArrayList<ServicoPrestado> encontrados = controller.buscarPorPerido(dataInicialFormatada, dataFinalFormatada);
-        
+
         if (encontrados != null && !encontrados.isEmpty()) {
             for (int index = 0; index < encontrados.size(); index++) {
                 System.out.println(encontrados.get(index).toString());
@@ -173,7 +198,7 @@ public class UiCmdServicoPrestado {
         }
     }
 
-    private void maiorValor(){
+    private void maiorValor() {
         System.out.println("Informe o ID co cliente: ");
         int id = teclado.nextInt();
         teclado.nextLine(); // Limpa o buffer
@@ -188,11 +213,11 @@ public class UiCmdServicoPrestado {
             return;
         }
         double maiorValor = controller.maiorValorPorCliente(cliente);
-        System.out.println("Servico de maior valor : "+ maiorValor +" R$");
-        
+        System.out.println("Servico de maior valor : " + maiorValor + " R$");
+
     }
 
-    private void servicosDoCliente(){
+    private void servicosDoCliente() {
         System.out.println("Infome o ID do cliente: ");
         int id = teclado.nextInt();
         if (id == 0) {
@@ -210,7 +235,7 @@ public class UiCmdServicoPrestado {
             for (int i = 0; i < encontrados.size(); i++) {
                 System.out.println(encontrados.get(i).toString());
             }
-        }else{
+        } else {
             System.out.println("Nenhum servico prestado encontrado");
         }
         teclado.nextLine();

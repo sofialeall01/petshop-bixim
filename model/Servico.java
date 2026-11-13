@@ -1,6 +1,6 @@
 package model;
 
-public class Servico {
+public abstract class Servico {
     private int id;
     private String descricao;
     private double valor;
@@ -9,12 +9,15 @@ public class Servico {
 		
 	}
 
-	public Servico(String descricao, int id, double valor) {
-		this.descricao = descricao;
-		this.id = id;
-		this.valor = valor;
-	}
-	public String getDescricao() {
+	
+	public Servico(int id, String descricao, double valor) {
+        this.id = id;
+        this.descricao = descricao;
+        this.valor = valor;
+    }
+
+
+    public String getDescricao() {
 		return descricao;
 	}
 	public int getId() {
@@ -35,6 +38,8 @@ public class Servico {
 	public void setValor(double valor) {
 		this.valor = valor;
 	}
+
+	public abstract double valorFinalDoServico();
 
 	@Override
     //hashCode é um metodo que retorna um numero inteiro que representa o objeto, esse numero é usado para comparar objetos e para armazenar objetos em colecoes como HashMap e HashSet
