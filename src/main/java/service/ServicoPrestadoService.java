@@ -8,20 +8,18 @@ import model.Cliente;
 import model.Pet;
 import model.Servico;
 import model.ServicoPrestado;
-import repository.PetRepository;
-import repository.ServicoRepository;
-import repository.ServicoPrestadoRepository;
+import repository.Repository;
 
 public class ServicoPrestadoService {
 
-    private ServicoPrestadoRepository repository;
-    private PetRepository repositoryPet;
-    private ServicoRepository repositoryServico;
+    private Repository<ServicoPrestado> repository;
+    private Repository<Pet> repositoryPet;
+    private Repository<Servico> repositoryServico;
 
     public ServicoPrestadoService(
-            ServicoPrestadoRepository repository,
-            PetRepository repositoryPet,
-            ServicoRepository repositoryServico) {
+            Repository<ServicoPrestado> repository,
+            Repository<Pet> repositoryPet,
+            Repository<Servico> repositoryServico) {
 
         this.repository = repository;
         this.repositoryPet = repositoryPet;

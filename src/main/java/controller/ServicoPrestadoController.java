@@ -5,23 +5,14 @@ import java.util.ArrayList;
 
 import model.Cliente;
 import model.Pet;
-import model.Servico;
 import model.ServicoPrestado;
-import repository.ClienteRepository;
-import repository.PetRepository;
-import repository.ServicoPrestadoRepository;
-import repository.ServicoRepository;
+import service.ServicoPrestadoService;
 
 public class ServicoPrestadoController {
-    private PetRepository repositoryPet;
-    private ServicoRepository repositoryServico;
-    private service.ServicoPrestadoService service;
+    private ServicoPrestadoService service;
 
 
-    public ServicoPrestadoController(PetRepository repositoryPet, ServicoRepository repositoryServico,
-                                     service.ServicoPrestadoService service) {
-        this.repositoryPet = repositoryPet;
-        this.repositoryServico = repositoryServico;
+    public ServicoPrestadoController(ServicoPrestadoService service) {
         this.service = service;
     }
 
