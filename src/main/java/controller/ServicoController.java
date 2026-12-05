@@ -3,16 +3,16 @@ package controller;
 import model.Servico;
 import model.ServicoExterno;
 import model.ServicoInterno;
-import service.ServicoService;
+import repository.Repository;
 
 import java.util.ArrayList;
 
 public class ServicoController {
 
-    private ServicoService service;
+    private Repository<Servico> repository;
 
-    public ServicoController(ServicoService service) {
-        this.service = service;
+    public ServicoController(Repository<Servico> repository) {
+        this.repository = repository;
     }
 
     public void adicionar(int id, String descricao, double valor, String responsavel, double valorTerceirizado) {
@@ -30,18 +30,18 @@ public class ServicoController {
                     valor,
                     responsavel);
         }
-        this.service.adicionar(servico);
+        this.repository.adicionar(servico);
     }
 
     public ArrayList<Servico> listar() {
-        return this.service.listar();
+        return this.repository.listar();
     }
 
     public Servico buscar(int id) {
-        return this.service.buscar(id);
+        return this.repository.buscarPorId(id);
     }
 
     public boolean remover(int id) {
-        return this.service.remover(id);
+        return this.repository.remover(id);
     }
 }

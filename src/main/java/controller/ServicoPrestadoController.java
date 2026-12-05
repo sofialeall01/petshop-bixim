@@ -5,21 +5,27 @@ import java.util.ArrayList;
 
 import model.Cliente;
 import model.Pet;
+import model.Servico;
 import model.ServicoPrestado;
-import service.ServicoPrestadoService;
+import repository.*;
 
 public class ServicoPrestadoController {
-    private ServicoPrestadoService service;
+    private Repository<Pet> repositoryPet;
+    private Repository<Servico> repositoryServico;
+    private service.ServicoPrestadoService service;
 
 
-    public ServicoPrestadoController(ServicoPrestadoService service) {
+    public ServicoPrestadoController(Repository<Pet> repositoryPet, Repository<Servico> repositoryServico,
+                                     service.ServicoPrestadoService service) {
+        this.repositoryPet = repositoryPet;
+        this.repositoryServico = repositoryServico;
         this.service = service;
     }
 
     public double maiorValorPorCliente(Cliente cliente){
-       return service.maiorValorPorCliente(cliente);
+        return service.maiorValorPorCliente(cliente);
     }
-    
+
     public ArrayList<ServicoPrestado> buscarPorCliente(Cliente cliente){
         return service.buscarPorCliente(cliente);
     }
@@ -29,15 +35,15 @@ public class ServicoPrestadoController {
     }
 
     public ServicoPrestado buscar(int id){
-       return service.buscar(id);
+        return service.buscar(id);
     }
 
     public ArrayList<Pet> buscarBichosPorNomeDono(String nome){
-       return service.buscarBichosPorNomeDono(nome);
+        return service.buscarBichosPorNomeDono(nome);
     }
-    
+
     public ArrayList<ServicoPrestado> buscarPorPerido( LocalDate dataInicial , LocalDate dataFinal){
-       return service.buscarPorPerido(dataInicial, dataFinal);
+        return service.buscarPorPerido(dataInicial, dataFinal);
     }
 
     public void adicionar(int id, double valorCobrado,

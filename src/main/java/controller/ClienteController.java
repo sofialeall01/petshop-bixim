@@ -3,29 +3,29 @@ package controller;
 import java.util.ArrayList;
 
 import model.Cliente;
-import service.ClienteService;
+import repository.Repository;
 
 public class ClienteController {
-    private ClienteService service;
+    private Repository<Cliente> repository;
 
-    public ClienteController(ClienteService service) {
-        this.service = service;
+    public ClienteController(Repository<Cliente> repository) {
+        this.repository = repository;
     }
 
     public Cliente buscar(int id){
-        return this.service.buscar(id);
+        return this.repository.buscarPorId(id);
     }
 
     public ArrayList<Cliente> listar(){
-        return this.service.listar();
+        return this.repository.listar();
     }
 
     public boolean remover(int id){
-        return this.service.remover(id);
+        return this.repository.remover(id);
     }
 
     public void adicionar( int id, String nome,String telefone){
         Cliente c1 = new Cliente(id, nome, telefone);
-        this.service.adicionar(c1);
+        this.repository.adicionar(c1);
     }
 }

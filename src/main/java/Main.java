@@ -10,14 +10,11 @@ import model.Cliente;
 import model.Pet;
 import model.Servico;
 import model.ServicoPrestado;
-import repository.ClienteRepository;
-import repository.PetRepository;
+import repository.mysql.ClienteRepositoryMysql;
+import repository.mysql.PetRepositoryMysql;
 import repository.Repository;
-import repository.ServicoPrestadoRepository;
-import repository.ServicoRepository;
-import service.ClienteService;
-import service.PetService;
-import service.ServicoService;
+import repository.mysql.ServicoPrestadoRepositoryMysql;
+import repository.mysql.ServicoRepositoryMysql;
 import service.ServicoPrestadoService;
 import visao.cmd.*;
 
@@ -26,23 +23,19 @@ public class Main {
     public static void main(String[] args) {
 
         // Repositories: declarados pela interface
-        Repository<Cliente> clienteRepository = new ClienteRepository();
-        Repository<Pet> petRepository = new PetRepository();
-        Repository<Servico> servicoRepository = new ServicoRepository();
-        Repository<ServicoPrestado> servicoPrestadoRepository = new ServicoPrestadoRepository();
+        Repository<Cliente> clienteRepository = new ClienteRepositoryMysql();
+        Repository<Pet> petRepository = new PetRepositoryMysql();
+        Repository<Servico> servicoRepository = new ServicoRepositoryMysql();
+        Repository<ServicoPrestado> servicoPrestadoRepository = new ServicoPrestadoRepositoryMysql();
+        service.ServicoPrestadoService servicoPrestadoService = new service.ServicoPrestadoService(servicoPrestadoRepository,petRepository, servicoRepository);
 
-        // Services: recebem os repositories
-        ClienteService clienteService = new ClienteService(clienteRepository);
-        PetService petService = new PetService(petRepository, clienteRepository);
-        ServicoService servicoService = new ServicoService(servicoRepository);
-        ServicoPrestadoService servicoPrestadoService =
-                new ServicoPrestadoService(servicoPrestadoRepository, petRepository, servicoRepository);
+        //carregar dados
+        
 
-        // Controllers: recebem os services
-        ClienteController clienteController = new ClienteController(clienteService);
-        PetController petController = new PetController(petService);
-        ServicoController servicoController = new ServicoController(servicoService);
-        ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(servicoPrestadoService);
+        ClienteController clienteController = new ClienteController(clienteRepository);
+        PetController petController = new PetController(petRepository, clienteRepository);
+        ServicoController servicoController = new ServicoController(servicoRepository);
+        ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(petRepository, servicoRepository ,servicoPrestadoService);
 
         UiCmdCliente uiCmdCliente = new UiCmdCliente(clienteController);
         UiCmdPet uiCmdPet = new UiCmdPet(petController, clienteController);

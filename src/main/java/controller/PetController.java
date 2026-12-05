@@ -1,33 +1,38 @@
 package controller;
 
 import enumerator.Especie;
+import model.Cliente;
 import model.Pet;
-import service.PetService;
+import repository.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class PetController {
 
-    private PetService service;
+    private Repository<Pet> repository;
+    private Repository<Cliente> clienteRepository;
 
-    public PetController(PetService service) {
-        this.service = service;
+    public PetController(Repository<Pet> repository, Repository<Cliente> clienteRepository) {
+        this.repository = repository;
+        this.clienteRepository = clienteRepository;
     }
 
     public void adicionar(int id, String nome, Especie especie, String raca, LocalDate nascimento, int idCliente){
-        this.service.adicionar(id, nome, especie, raca, nascimento, idCliente);
+        Cliente dono = clienteRepository.buscarPorId(idCliente);
+        Pet pet = new Pet(id, nome, especie, raca, dono, nascimento);
+        this.repository.adicionar(pet);
     }
 
     public ArrayList<Pet> listar(){
-        return this.service.listar();
+        return this.repository.listar();
     }
 
     public Pet buscar(int id){
-        return this.service.buscar(id);
+        return this.repository.buscarPorId(id);
     }
 
     public boolean remover(int id){
-        return this.service.remover(id);
+        return this.repository.remover(id);
     }
 }

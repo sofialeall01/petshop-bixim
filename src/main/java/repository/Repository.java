@@ -9,8 +9,6 @@ public interface Repository<T> {
     T buscarPorId(int id);
 
     ArrayList<T> listar();
-
-    boolean alterar(int id, T objeto);
     
     boolean remover(int id);
 }

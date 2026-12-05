@@ -1,141 +1,91 @@
 package repository;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
 import model.Servico;
 import model.ServicoExterno;
 import model.ServicoInterno;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
+public class ServicoRepository implements Repository<Servico>{
+    private ArrayList<Servico> servicos;
 
-public class ServicoRepository implements Repository<Servico>
-{
-    @Override
-    public void adicionar(Servico servico) {
-        String sql = """
-        INSERT INTO servico
-        (id, descricao, valor, tipo, crmv, valor_terceirizado)
-        VALUES (?, ?, ?, ?, ?, ?)
-        """;
-        try (
-            Connection conexao = Conexao.getConexao();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
-            comando.setInt(1, servico.getId());
-            comando.setString(2, servico.getDescricao());
-            comando.setDouble(3, servico.getValor());
-            preencherDadosDoTipo(comando, 4, servico);
-            comando.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao inserir serviço.", e);
-        }
+    public ServicoRepository() {
+        this.servicos = new ArrayList<>();
     }
 
-    @Override
-    public Servico buscarPorId(int id) {
-        String sql = """
-        SELECT id, descricao, valor, tipo, crmv, valor_terceirizado
-        FROM servico
-        WHERE id = ?
-        """;
-        try (
-            Connection conexao = Conexao.getConexao();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
-            comando.setInt(1, id);
-            ResultSet resultado = comando.executeQuery();
-            if (resultado.next()) {
-                return montarServico(resultado);
+    public Servico buscarPorId(int id){
+        for (int i = 0; i < servicos.size(); i++) {
+            Servico s = servicos.get(i);
+            if (s.getId() == id) {
+                return s;
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar serviço.", e);
         }
         return null;
     }
 
-    @Override
-    public ArrayList<Servico> listar() {
-        ArrayList<Servico> lista = new ArrayList<>();
-        String sql = """
-        SELECT id, descricao, valor, tipo, crmv, valor_terceirizado
-        FROM servico
-        """;
-        try (
-            Connection conexao = Conexao.getConexao();
-            PreparedStatement comando = conexao.prepareStatement(sql);
-            ResultSet resultado = comando.executeQuery()
-        ) {
-            while (resultado.next()) {
-                lista.add(montarServico(resultado));
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar serviços.", e);
-        }
-        return lista;
+    public ArrayList<Servico> listar(){
+        return servicos;
     }
 
-    @Override
-    public boolean alterar(int id, Servico servico) {
-        String sql = """
-        UPDATE servico
-        SET descricao = ?, valor = ?, tipo = ?, crmv = ?, valor_terceirizado = ?
-        WHERE id = ?
-        """;
-        try (
-            Connection conexao = Conexao.getConexao();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
-            comando.setString(1, servico.getDescricao());
-            comando.setDouble(2, servico.getValor());
-            preencherDadosDoTipo(comando, 3, servico);
-            comando.setInt(6, id);
-            return comando.executeUpdate() > 0;
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao alterar serviço.", e);
-        }
+    public void adicionar(Servico servico){
+        // ddiciona o objeto diretamente no final do ArrayList
+        this.servicos.add(servico);
     }
 
-    @Override
     public boolean remover(int id) {
-        String sql = """
-        DELETE FROM servico
-        WHERE id = ?
-        """;
-        try (
-            Connection conexao = Conexao.getConexao();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
-            comando.setInt(1, id);
-            return comando.executeUpdate() > 0;
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao remover serviço.", e);
+        for (int i = 0; i < servicos.size(); i++) {
+            Servico s = servicos.get(i);
+
+            if (s.getId() == id) {
+                //funçao nativa do arraylist para remover
+                servicos.remove(i);
+                return true; // Achou, removeu e encerra a função retornando true
+            }
         }
+        // Se o loop terminar e não achar o ID, retorna false
+        return false;
     }
 
-    // Preenche tipo, crmv e valor_terceirizado, nessa ordem, a partir da posição informada
-    private void preencherDadosDoTipo(PreparedStatement comando, int posicao, Servico servico) throws SQLException {
-        if (servico instanceof ServicoInterno) {
-            comando.setString(posicao, "INTERNO");
-            comando.setString(posicao + 1, ((ServicoInterno) servico).getCrmv());
-            comando.setObject(posicao + 2, null);
-        } else {
-            comando.setString(posicao, "EXTERNO");
-            comando.setString(posicao + 1, null);
-            comando.setDouble(posicao + 2, ((ServicoExterno) servico).getValorterceirizado());
-        }
-    }
+    public void carregarDados(String caminhoArquivo) {
+        File arquivo = new File(caminhoArquivo);
 
-    // A coluna tipo indica qual classe filha de Servico deve ser criada
-    private Servico montarServico(ResultSet resultado) throws SQLException {
-        int id = resultado.getInt("id");
-        String descricao = resultado.getString("descricao");
-        double valor = resultado.getDouble("valor");
+        try (Scanner scanner = new Scanner(arquivo, "UTF-8")) {
+            while (scanner.hasNextLine()) {
+                String linha = scanner.nextLine();
 
-        if (resultado.getString("tipo").equals("INTERNO")) {
-            return new ServicoInterno(id, descricao, valor, resultado.getString("crmv"));
+                if (linha.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] dados = linha.split(",");
+
+                int id = Integer.parseInt(dados[0].trim());
+                String descricao = dados[1].trim();
+                double valor = Double.parseDouble(dados[2].trim());
+                String dadoExtra = dados[3].trim();
+
+                Servico servico;
+
+
+                if (dadoExtra.matches(".*[A-Za-z].*")) {
+                    servico = new ServicoInterno(id, descricao, valor, dadoExtra);
+                } else {
+                    double valorTerceirizado = Double.parseDouble(dadoExtra);
+                    servico = new ServicoExterno(id, descricao, valor, valorTerceirizado);
+                }
+
+                // Chama o método adicionar da própria classe ServicoRepository
+                this.adicionar(servico);
+            }
+
+            System.out.println("Dados de servicos carregados com sucesso!");
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Arquivo não encontrado: " + e.getMessage());
         }
-        return new ServicoExterno(id, descricao, valor, resultado.getDouble("valor_terceirizado"));
     }
 }
+
