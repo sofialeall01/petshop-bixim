@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ClienteRepositotyMysql implements Repository<Cliente> {
+public class ClienteRepositoryMysql implements Repository<Cliente> {
     @Override
     public void adicionar(Cliente cliente) {
         String sql = """

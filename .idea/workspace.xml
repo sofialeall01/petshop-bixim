@@ -4,33 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b691e6e7-a3c0-4961-876a-fbaf45f3cf00" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/ClienteRepositotyMysql.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/Conexao.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/PetRepositoryMysql.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/ServicoPrestadoRepositoryMysql.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/ServicoRepositoryMysql.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/squema.sql" afterDir="false" />
+    <list default="true" id="b691e6e7-a3c0-4961-876a-fbaf45f3cf00" name="Changes" comment="arrumei os controller,apaguei os services desnecessarios, arrumei os repositorys para implementar a intreface, ajustei os repositoryMysql (servicoRepositoryMysql incompleto ainda)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/ClienteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/ClienteController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/PetController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/PetController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/ServicoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/ServicoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/ServicoPrestadoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/ServicoPrestadoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/ClienteRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/ClienteRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/Conexao.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/PetRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/PetRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/Repository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/Repository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/ServicoPrestadoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/ServicoPrestadoRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/repository/ServicoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/ServicoRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/ClienteService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/PetService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/ServicoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/repository/mysql/ClienteRepositotyMysql.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/ClienteRepositoryMysql.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/repository/mysql/ServicoRepositoryMysql.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/repository/mysql/ServicoRepositoryMysql.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="198c8905-4748-41fd-a33f-515210360f60" value="" />
+      <entry key="9fb612e7-c2d3-4ee2-b258-7d4f765cd766" value="" />
+    </colors>
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -42,63 +32,75 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sofialeall01&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sofialeall01/petshop-bixim.git&quot;,
+    &quot;accountId&quot;: &quot;4f54e720-3514-4abe-8e19-1edfaff15348&quot;
+  }
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.4850234259221035E-205" />
-      <entry key="S2" value="7.060453900924602E-52" />
-      <entry key="S5" value="3.4636424104794875E-21" />
-      <entry key="S10" value="5.885271795320491E-11" />
-      <entry key="S30" value="3.8897543466975777E-4" />
-      <entry key="S60" value="0.019722460157641532" />
-      <entry key="M2" value="0.14043667668256263" />
-      <entry key="M5" value="0.4560319915448871" />
-      <entry key="M10" value="0.6784105968019746" />
-      <entry key="M15" value="0.8004348085157231" />
-      <entry key="M30" value="1.1819415740033086" />
-      <entry key="H1" value="2.085687884291891" />
-      <entry key="H2" value="5.256210305971623" />
-      <entry key="H4" value="12.755706318736843" />
-      <entry key="D1" value="32.02400370925305" />
-      <entry key="W1" value="37.90966947513385" />
+      <entry key="MS500" value="7.030965221467501E-282" />
+      <entry key="S2" value="5.149366203389539E-71" />
+      <entry key="S5" value="7.68023535335151E-29" />
+      <entry key="S10" value="9.118881352591963E-15" />
+      <entry key="S30" value="3.058610214663994E-5" />
+      <entry key="S60" value="0.009779779323599505" />
+      <entry key="M2" value="0.221500923923779" />
+      <entry key="M5" value="2.9326209343802776" />
+      <entry key="M10" value="11.519203159653559" />
+      <entry key="M15" value="19.394860538985316" />
+      <entry key="M30" value="33.60129945409804" />
+      <entry key="H1" value="45.08241884858385" />
+      <entry key="H2" value="54.57411220824112" />
+      <entry key="H4" value="65.48015734359528" />
+      <entry key="D1" value="88.77174569922245" />
+      <entry key="W1" value="95.71456954722228" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000574594672418" />
-      <entry key="S2" value="1.1048647478206115" />
-      <entry key="S5" value="1.7304533471094787" />
-      <entry key="S10" value="2.73027780818212" />
-      <entry key="S30" value="4.424029884859135" />
-      <entry key="S60" value="5.124567765878836" />
-      <entry key="M2" value="5.549120121301894" />
-      <entry key="M5" value="5.97924907848144" />
-      <entry key="M10" value="6.400727823845337" />
-      <entry key="M15" value="6.856811641062709" />
-      <entry key="M30" value="8.728377562786452" />
-      <entry key="H1" value="12.24511387860463" />
-      <entry key="H2" value="18.28850750246823" />
-      <entry key="H4" value="28.450214627680843" />
-      <entry key="D1" value="51.80333158634011" />
-      <entry key="W1" value="58.7235749197841" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000090590067" />
+      <entry key="S5" value="1.00060650199029" />
+      <entry key="S10" value="1.024627562958691" />
+      <entry key="S30" value="1.3012722675195676" />
+      <entry key="S60" value="1.6873823593356483" />
+      <entry key="M2" value="2.375526842403821" />
+      <entry key="M5" value="3.9975029265640045" />
+      <entry key="M10" value="6.008616042885358" />
+      <entry key="M15" value="7.599669931275212" />
+      <entry key="M30" value="11.186596535414404" />
+      <entry key="H1" value="16.15413397448047" />
+      <entry key="H2" value="23.32795086324303" />
+      <entry key="H4" value="34.3340142631855" />
+      <entry key="D1" value="59.84632589872994" />
+      <entry key="W1" value="67.56812360805169" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.42928271821887687" />
-      <entry key="MS500" value="0.8444192995102733" />
-      <entry key="S2" value="1.0375623434808057" />
-      <entry key="S5" value="1.6328269520739669" />
-      <entry key="S10" value="2.620266707184267" />
-      <entry key="S30" value="4.351454344591092" />
-      <entry key="S60" value="5.099792847901593" />
-      <entry key="M2" value="5.663881397166433" />
-      <entry key="M5" value="6.4227851743272115" />
-      <entry key="M10" value="7.071651625093787" />
-      <entry key="M15" value="7.651299294157168" />
-      <entry key="M30" value="9.905515444356856" />
-      <entry key="H1" value="14.326599576132757" />
-      <entry key="H2" value="23.54010124174991" />
-      <entry key="H4" value="41.20078021859748" />
-      <entry key="D1" value="83.82527274023604" />
-      <entry key="W1" value="96.6328971039899" />
+      <entry key="MS100" value="1.0517396443410182E-17" />
+      <entry key="MS500" value="4.02144051400182E-4" />
+      <entry key="S2" value="0.14161048580500116" />
+      <entry key="S5" value="0.457664973598339" />
+      <entry key="S10" value="0.6871663191606759" />
+      <entry key="S30" value="1.1082060152344402" />
+      <entry key="S60" value="1.5587854982990046" />
+      <entry key="M2" value="2.4958698230260774" />
+      <entry key="M5" value="6.856861108535978" />
+      <entry key="M10" value="17.47517220522253" />
+      <entry key="M15" value="26.953207576646687" />
+      <entry key="M30" value="44.76202871444253" />
+      <entry key="H1" value="61.22072854359884" />
+      <entry key="H2" value="77.89146133762371" />
+      <entry key="H4" value="99.80602685164472" />
+      <entry key="D1" value="148.6154447480174" />
+      <entry key="W1" value="163.28226057959813" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -110,29 +112,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ]
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Main" />
@@ -161,5 +168,25 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="arrumei os controller,apaguei os services desnecessarios, arrumei os repositorys para implementar a intreface, ajustei os repositoryMysql (servicoRepositoryMysql incompleto ainda)" />
+    <option name="LAST_COMMIT_MESSAGE" value="arrumei os controller,apaguei os services desnecessarios, arrumei os repositorys para implementar a intreface, ajustei os repositoryMysql (servicoRepositoryMysql incompleto ainda)" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/repository/mysql/ClienteRepositoryMysql.java</url>
+          <line>122</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/repository/mysql/ClienteRepositoryMysql.java</url>
+          <line>123</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

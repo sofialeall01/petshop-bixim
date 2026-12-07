@@ -23,14 +23,18 @@ public class Main {
     public static void main(String[] args) {
 
         // Repositories: declarados pela interface
-        Repository<Cliente> clienteRepository = new ClienteRepositoryMysql();
-        Repository<Pet> petRepository = new PetRepositoryMysql();
-        Repository<Servico> servicoRepository = new ServicoRepositoryMysql();
-        Repository<ServicoPrestado> servicoPrestadoRepository = new ServicoPrestadoRepositoryMysql();
-        service.ServicoPrestadoService servicoPrestadoService = new service.ServicoPrestadoService(servicoPrestadoRepository,petRepository, servicoRepository);
+        ClienteRepositoryMysql clienteRepository = new ClienteRepositoryMysql();
+        PetRepositoryMysql petRepository = new PetRepositoryMysql();
+        ServicoRepositoryMysql servicoRepository = new ServicoRepositoryMysql();
+        ServicoPrestadoRepositoryMysql servicoPrestadoRepository = new ServicoPrestadoRepositoryMysql();
+        ServicoPrestadoService servicoPrestadoService = new service.ServicoPrestadoService(servicoPrestadoRepository,petRepository, servicoRepository);
 
         //carregar dados
-        
+        clienteRepository.carregarDados("dados/clientes.txt");
+        petRepository.carregarDados("dados/pets.txt", clienteRepository);
+        servicoRepository.carregarDados("dados/servicos.txt");
+        servicoPrestadoRepository.carregarDados("dados/servicosPrestados.txt");
+
 
         ClienteController clienteController = new ClienteController(clienteRepository);
         PetController petController = new PetController(petRepository, clienteRepository);
