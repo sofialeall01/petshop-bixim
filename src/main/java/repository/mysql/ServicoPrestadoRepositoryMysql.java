@@ -20,6 +20,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class ServicoPrestadoRepositoryMysql implements Repository<ServicoPrestado>
@@ -133,32 +134,31 @@ public class ServicoPrestadoRepositoryMysql implements Repository<ServicoPrestad
                 ResultSet resultado = comando.executeQuery()
         ) {
 
+            // Primeiro lê todas as linhas (buscar pet/serviço fecha a conexão)
+            List<Object[]> linhas = new ArrayList<>();
             while (resultado.next()) {
-
-                // Recupera o Pet associado ao serviço prestado
-                Repository<Pet> repositoryPet = new PetRepositoryMysql();
-
-                Pet pet = repositoryPet.buscarPorId(
-                        resultado.getInt("id_pet")
-                );
-
-                // Recupera o Serviço associado ao serviço prestado
-                Repository<Servico> repositoryServico = new ServicoRepositoryMysql();
-
-                Servico servico = repositoryServico.buscarPorId(
-                        resultado.getInt("id_servico")
-                );
-
-                // Cria o objeto ServicoPrestado
-                ServicoPrestado servicoPrestado = new ServicoPrestado(
+                linhas.add(new Object[] {
                         resultado.getInt("id"),
                         resultado.getDate("data").toLocalDate(),
                         resultado.getDouble("valor_cobrado"),
+                        resultado.getInt("id_pet"),
+                        resultado.getInt("id_servico")
+                });
+            }
+
+            // Depois busca o pet e o serviço de cada linha
+            Repository<Pet> repositoryPet = new PetRepositoryMysql();
+            Repository<Servico> repositoryServico = new ServicoRepositoryMysql();
+            for (Object[] linha : linhas) {
+                Pet pet = repositoryPet.buscarPorId((int) linha[3]);
+                Servico servico = repositoryServico.buscarPorId((int) linha[4]);
+                servicosPrestados.add(new ServicoPrestado(
+                        (int) linha[0],
+                        (java.time.LocalDate) linha[1],
+                        (double) linha[2],
                         pet,
                         servico
-                );
-
-                servicosPrestados.add(servicoPrestado);
+                ));
             }
 
         } catch (SQLException e) {
@@ -266,12 +266,14 @@ public class ServicoPrestadoRepositoryMysql implements Repository<ServicoPrestad
 
             try (ResultSet resultado = comando.executeQuery()) {
 
+                // Lê os ids primeiro (buscar o pet fecha a conexão)
+                List<Integer> ids = new ArrayList<>();
                 while (resultado.next()) {
-
-                    Pet pet = repositoryPet.buscarPorId(
-                            resultado.getInt("id")
-                    );
-
+                    ids.add(resultado.getInt("id"));
+                }
+                resultado.close();
+                for (int id : ids) {
+                    Pet pet = repositoryPet.buscarPorId(id);
                     if (pet != null) {
                         pets.add(pet);
                     }
@@ -316,25 +318,27 @@ public class ServicoPrestadoRepositoryMysql implements Repository<ServicoPrestad
 
             try (ResultSet resultado = comando.executeQuery()) {
 
+                // Lê todas as linhas primeiro (buscar pet/serviço fecha a conexão)
+                List<Object[]> linhas = new ArrayList<>();
                 while (resultado.next()) {
-
-                    Pet pet = repositoryPet.buscarPorId(
-                            resultado.getInt("id_pet")
-                    );
-
-                    Servico servico = repositoryServico.buscarPorId(
-                            resultado.getInt("id_servico")
-                    );
-
-                    ServicoPrestado servicoPrestado = new ServicoPrestado(
+                    linhas.add(new Object[] {
                             resultado.getInt("id"),
                             resultado.getDate("data").toLocalDate(),
                             resultado.getDouble("valor_cobrado"),
+                            resultado.getInt("id_pet"),
+                            resultado.getInt("id_servico")
+                    });
+                }
+                for (Object[] linha : linhas) {
+                    Pet pet = repositoryPet.buscarPorId((int) linha[3]);
+                    Servico servico = repositoryServico.buscarPorId((int) linha[4]);
+                    servicosPrestados.add(new ServicoPrestado(
+                            (int) linha[0],
+                            (java.time.LocalDate) linha[1],
+                            (double) linha[2],
                             pet,
                             servico
-                    );
-
-                    servicosPrestados.add(servicoPrestado);
+                    ));
                 }
             }
 

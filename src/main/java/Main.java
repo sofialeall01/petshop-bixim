@@ -17,6 +17,7 @@ import repository.mysql.ServicoPrestadoRepositoryMysql;
 import repository.mysql.ServicoRepositoryMysql;
 import service.ServicoPrestadoService;
 import visao.cmd.*;
+import visao.gui.*;
 
 
 public class Main {
@@ -41,19 +42,15 @@ public class Main {
         ServicoController servicoController = new ServicoController(servicoRepository);
         ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(petRepository, servicoRepository ,servicoPrestadoService);
 
-        UiCmdCliente uiCmdCliente = new UiCmdCliente(clienteController);
-        UiCmdPet uiCmdPet = new UiCmdPet(petController, clienteController);
-        UiCmdServico uiCmdServico = new UiCmdServico(servicoController);
-        UiCmdServicoPrestado uiCmdServicoPrestado = new UiCmdServicoPrestado(servicoPrestadoController, clienteController);
-
-
-        UI_Cmd uiCmd =
-                new UI_Cmd(
-                        uiCmdCliente,
-                        uiCmdPet,
-                        uiCmdServico,
-                        uiCmdServicoPrestado
+        // Interface gráfica (Swing). Para voltar ao terminal, use UI_Cmd com os UiCmd*.
+        UI_Gui uiGui =
+                new UI_Gui(
+                        new UiGuiCliente(clienteController),
+                        new UiGuiPet(petController, clienteController),
+                        new UiGuiServico(servicoController),
+                        new UiGuiServicoPrestado(servicoPrestadoController, clienteController)
                 );
-        uiCmd.iniciar();
+        uiGui.iniciar();
+        System.exit(0);
     }
 }

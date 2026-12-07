@@ -15,7 +15,7 @@ public class Conexao {
                 try {
                     String url = "jdbc:mysql://localhost:3306/petshop";
                     String usuario = "root";
-                    String senha = "s2004";
+                    String senha = "root";
                     conexao = DriverManager.getConnection(
                             url,
                             usuario,
