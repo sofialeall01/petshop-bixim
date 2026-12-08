@@ -1,5 +1,7 @@
 package visao.gui;
 
+import repository.mysql.Conexao;
+
 public class UI_Gui {
     private UiGuiCliente uiGuiCliente;
     private UiGuiPet uiGuiPet;
@@ -33,7 +35,13 @@ public class UI_Gui {
                 case 2: uiGuiPet.iniciar(); break;
                 case 3: uiGuiServico.iniciar(); break;
                 case 4: uiGuiServicoPrestado.iniciar(); break;
-                case 0: Dialog.info("Saindo do sistema..."); break;
+                case 0: 
+                    try {
+                            Conexao.limparBanco();
+                            Dialog.info("Dados apagados com sucesso!Saindo do sistema... ");
+                        } catch (RuntimeException e) {
+                            Dialog.erro("Erro ao limpar os dados do banco.");
+                        };break;
                 default: Dialog.erro("Opção inválida! Tente novamente.");
             }
         } while (opcao != 0);

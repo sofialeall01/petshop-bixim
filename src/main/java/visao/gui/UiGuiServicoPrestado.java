@@ -45,23 +45,29 @@ public class UiGuiServicoPrestado {
         } while (opcao != 0);
     }
 
+    
     private void adicionar() {
         Integer id = Dialog.lerInt("Informe o ID do serviço prestado:");
         if (id == null) return;
+
         Double valor = Dialog.lerDouble("Informe o valor:");
         if (valor == null) return;
+
         LocalDate data = Dialog.lerData("Informe a data de realização");
         if (data == null) return;
+
         Integer idPet = Dialog.lerInt("Informe o ID do pet vinculado ao serviço prestado:");
         if (idPet == null) return;
+
         Integer idServico = Dialog.lerInt("Informe o ID do serviço realizado:");
         if (idServico == null) return;
 
         try {
             controller.adicionar(id, valor, data, idServico, idPet);
             Dialog.info("Serviço prestado cadastrado com sucesso!");
-        } catch (IllegalArgumentException e) {
-            Dialog.erro("Erro ao cadastrar: " + e.getMessage());
+
+        } catch (RuntimeException e) {
+            Dialog.erro("Erro ao inserir.");
         }
     }
 

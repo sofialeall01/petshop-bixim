@@ -31,30 +31,41 @@ public class UiGuiServico {
         } while (opcao != 0);
     }
 
-    private void adicionar() {
-        Integer id = Dialog.lerInt("Informe o ID do serviço:");
-        if (id == null) return;
-        String descricao = Dialog.lerTexto("Informe a descrição do serviço:");
-        if (descricao == null) return;
-        Double valor = Dialog.lerDouble("Informe o valor do serviço:");
-        if (valor == null) return;
-        Integer tipo = Dialog.lerInt("Qual o tipo do serviço?\n1 - Interno\n2 - Externo");
-        if (tipo == null) return;
+    
+        private void adicionar() {
+            Integer id = Dialog.lerInt("Informe o ID do serviço:");
+            if (id == null) return;
 
-        String responsavel = null;
-        double valorTerceirizado = 0;
-        if (tipo == 1) {
-            responsavel = Dialog.lerTexto("CRMV do responsável pelo serviço:");
-            if (responsavel == null) return;
-        } else {
-            Double v = Dialog.lerDouble("Valor do serviço terceirizado:");
-            if (v == null) return;
-            valorTerceirizado = v;
+            String descricao = Dialog.lerTexto("Informe a descrição do serviço:");
+            if (descricao == null) return;
+
+            Double valor = Dialog.lerDouble("Informe o valor do serviço:");
+            if (valor == null) return;
+
+            Integer tipo = Dialog.lerInt("Qual o tipo do serviço?\n1 - Interno\n2 - Externo");
+            if (tipo == null) return;
+
+            String responsavel = null;
+            double valorTerceirizado = 0;
+
+            if (tipo == 1) {
+                responsavel = Dialog.lerTexto("CRMV do responsável pelo serviço:");
+                if (responsavel == null) return;
+            } else {
+                Double v = Dialog.lerDouble("Valor do serviço terceirizado:");
+                if (v == null) return;
+                valorTerceirizado = v;
+            }
+
+            try {
+                controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
+                Dialog.info("Serviço cadastrado com sucesso!");
+
+            } catch (RuntimeException e) {
+                Dialog.erro("Erro ao inserir.");
+            }
         }
 
-        controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
-        Dialog.info("Serviço cadastrado com sucesso!");
-    }
 
     private void apagar() {
         Integer id = Dialog.lerInt("Informe o ID do serviço que será apagado:");

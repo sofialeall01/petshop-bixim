@@ -70,8 +70,26 @@ public class UiGuiPet {
             if (telefone == null) return;
             controllerCliente.adicionar(idCliente, nomeCliente, telefone);
         }
-        controller.adicionar(id, nome, especie, raca, nascimento, idCliente);
-        Dialog.info("Pet cadastrado com sucesso!");
+        try {
+
+            controller.adicionar(id, nome, especie, raca, nascimento, idCliente);
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Pet inserido com sucesso!"
+            );
+
+        } catch (RuntimeException e) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Erro ao inserir.",
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+        
+        
     }
 
     private void apagar() {

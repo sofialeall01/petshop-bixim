@@ -131,6 +131,7 @@ WHERE id = ?
 
                 Cliente cliente = new Cliente(id, nome, telefone);
 
+               
                 adicionar(cliente);
             }
 

@@ -47,14 +47,15 @@ public class ServicoPrestadoRepositoryMysql implements Repository<ServicoPrestad
         }
     }
 
-    @Override
-    public ServicoPrestado buscarPorId(int id) {
+   
+@Override
+public ServicoPrestado buscarPorId(int id) {
 
-        if (id == 0) {
-            return null;
-        }
+    if (id <= 0) {
+        return null;
+    }
 
-        String sql = """
+    String sql = """
         SELECT
             id,
             data,
@@ -65,53 +66,61 @@ public class ServicoPrestadoRepositoryMysql implements Repository<ServicoPrestad
         WHERE id = ?
     """;
 
-        try (
-                Connection conexao = Conexao.getConexao();
-                PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
+    try (
+        Connection conexao = Conexao.getConexao();
+        PreparedStatement comando = conexao.prepareStatement(sql)
+    ) {
 
-            comando.setInt(1, id);
+        comando.setInt(1, id);
 
-            try (ResultSet resultado = comando.executeQuery()) {
+        int idServicoPrestado;
+        LocalDate data;
+        double valorCobrado;
+        int idPet;
+        int idServico;
 
-                if (resultado.next()) {
+        try (ResultSet resultado = comando.executeQuery()) {
 
-                    // Recupera o Pet associado ao serviço prestado
-                    Repository<Pet> repositoryPet = new PetRepositoryMysql();
-
-                    Pet pet = repositoryPet.buscarPorId(
-                            resultado.getInt("id_pet")
-                    );
-
-                    // Recupera o Serviço associado ao serviço prestado
-                    Repository<Servico> repositoryServico = new ServicoRepositoryMysql();
-
-                    Servico servico = repositoryServico.buscarPorId(
-                            resultado.getInt("id_servico")
-                    );
-
-                    // Monta o objeto ServicoPrestado
-                    ServicoPrestado servicoPrestado = new ServicoPrestado(
-                            resultado.getInt("id"),
-                            resultado.getDate("data").toLocalDate(),
-                            resultado.getDouble("valor_cobrado"),
-                            pet,
-                            servico
-                    );
-
-                    return servicoPrestado;
-                }
+            if (!resultado.next()) {
+                return null;
             }
 
-        } catch (SQLException e) {
-            throw new RuntimeException(
-                    "Erro ao buscar serviço prestado por ID.",
-                    e
-            );
+            // Guarda os dados antes de consultar outros repositórios
+            idServicoPrestado = resultado.getInt("id");
+            data = resultado.getDate("data").toLocalDate();
+            valorCobrado = resultado.getDouble("valor_cobrado");
+            idPet = resultado.getInt("id_pet");
+            idServico = resultado.getInt("id_servico");
         }
 
-        return null;
+        // Busca o pet associado
+        Repository<Pet> repositoryPet = new PetRepositoryMysql();
+        Pet pet = repositoryPet.buscarPorId(idPet);
+
+        // Busca o serviço associado
+        Repository<Servico> repositoryServico = new ServicoRepositoryMysql();
+        Servico servico = repositoryServico.buscarPorId(idServico);
+
+        if (pet == null || servico == null) {
+            return null;
+        }
+
+        return new ServicoPrestado(
+                idServicoPrestado,
+                data,
+                valorCobrado,
+                pet,
+                servico
+        );
+
+    } catch (SQLException e) {
+        throw new RuntimeException(
+                "Erro ao buscar serviço prestado por ID.",
+                e
+        );
     }
+}
+
 
     @Override
     public ArrayList<ServicoPrestado> listar() {
