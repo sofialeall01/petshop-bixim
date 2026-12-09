@@ -23,7 +23,7 @@ import visao.gui.*;
 public class Main {
     public static void main(String[] args) {
 
-        // Repositories: declarados pela interface
+        
         ClienteRepositoryMysql clienteRepository = new ClienteRepositoryMysql();
         PetRepositoryMysql petRepository = new PetRepositoryMysql();
         ServicoRepositoryMysql servicoRepository = new ServicoRepositoryMysql();
@@ -42,7 +42,7 @@ public class Main {
         ServicoController servicoController = new ServicoController(servicoRepository);
         ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(petRepository, servicoRepository ,servicoPrestadoService);
 
-        // Interface gráfica (Swing). Para voltar ao terminal, use UI_Cmd com os UiCmd*.
+       
         UI_Gui uiGui =
                 new UI_Gui(
                         new UiGuiCliente(clienteController),
